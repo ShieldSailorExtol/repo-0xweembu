@@ -345,16 +345,10 @@ export function ClickerPage({ onNavigate }: Props) {
             energy < 1 ? 'opacity-50 cursor-not-allowed' : ''
           } ${clickScale ? 'scale-95' : 'scale-100'}`}
           style={{
-            background: `radial-gradient(circle at 35% 35%, ${skinColor}dd, ${skinColor}88 40%, ${skinColor}44 70%, ${skinColor}22)`,
-            boxShadow: `0 0 60px ${skinColor}44, inset 0 0 40px ${skinColor}22`,
-            border: `2px solid ${skinColor}66`,
+            boxShadow: `0 0 60px ${skinColor}33`,
           }}
         >
-          <div className="text-center pointer-events-none">
-            <img src={SKIN_IMAGES[currentSkin?.id || 'default'] || '/images/clicker_coin.png'} className="w-24 h-24 object-contain mx-auto mb-1 drop-shadow-lg" alt="" draggable={false} />
-            <span className="text-white font-bold text-lg drop-shadow-lg">КЛИК</span>
-            <span className="block text-xs text-white/70 mt-0.5">+{1 + upgrades.multitap} IZ / клик</span>
-          </div>
+          <img src={SKIN_IMAGES[currentSkin?.id || 'default'] || '/images/clicker_coin.png'} className="w-44 h-44 object-contain pointer-events-none drop-shadow-2xl" alt="" draggable={false} />
         </button>
       </div>
 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, type ReactNode } from 'react';
 import { GameProvider, useGame } from '@/context/GameContext';
 import { ClickerPage } from '@/pages/ClickerPage';
 import { CasinoHub } from '@/pages/CasinoHub';
@@ -29,7 +29,6 @@ function BottomNav({ active, onNavigate }: { active: GameTab; onNavigate: (tab: 
     { id: 'casino', label: 'Казино', icon: 'dice' },
     { id: 'sport', label: 'Ставки', icon: 'trophy' },
     { id: 'shop', label: 'Скины', icon: 'bag' },
-    { id: 'admin', label: 'Админ', icon: 'shield' },
   ];
 
   return (
@@ -147,6 +146,26 @@ function ToastNotification() {
   );
 }
 
+const ADMIN_KEY = 'izlom482';
+
+function isInsideTelegram(): boolean {
+  const tg = (window as any).Telegram?.WebApp;
+  return Boolean(tg && (tg.initData?.length > 0 || tg.platform !== 'unknown'));
+}
+
+function TelegramOnlyGuard({ children }: { children: ReactNode }) {
+  const allowBrowser = import.meta.env.DEV || import.meta.env.VITE_ALLOW_BROWSER === '1';
+  if (allowBrowser || isInsideTelegram()) return <>{children}</>;
+  return (
+    <div className="min-h-screen bg-gradient-dark bg-vibrant flex flex-col items-center justify-center p-6 text-center">
+      <img src="/images/logo.png" alt="IZLOM" className="w-24 h-24 object-contain mb-4" />
+      <h1 className="text-2xl font-extrabold text-white mb-2">IZLOM</h1>
+      <p className="text-sm text-slate-400 mb-5">Приложение доступно только внутри Telegram мини-аппа.</p>
+      <a href="https://t.me/izlom_games_bot" className="px-6 py-3 rounded-xl gradient-primary text-white font-bold">Открыть в Telegram</a>
+    </div>
+  );
+}
+
 function AppContent() {
   const { state, dispatch } = useGame();
   const [activeTab, setActiveTab] = useState<GameTab>('clicker');
@@ -155,7 +174,8 @@ function AppContent() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('tab') === 'admin' || params.get('admin') === 'true') {
+    const hash = window.location.hash.replace('#', '');
+    if (params.get('admin') === ADMIN_KEY || hash === `admin-${ADMIN_KEY}`) {
       setActiveTab('admin');
       dispatch({ type: 'SET_TAB', payload: 'admin' });
     }
@@ -233,9 +253,11 @@ function AppContent() {
 
 function App() {
   return (
-    <GameProvider>
-      <AppContent />
-    </GameProvider>
+    <TelegramOnlyGuard>
+      <GameProvider>
+        <AppContent />
+      </GameProvider>
+    </TelegramOnlyGuard>
   );
 }
 

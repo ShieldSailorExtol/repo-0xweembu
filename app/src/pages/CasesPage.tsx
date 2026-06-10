@@ -36,6 +36,18 @@ const L = (id: string, name: string, art: ArtKey, rarity: Rarity, value: number,
 const G = (id: string, name: string, img: string, rarity: Rarity, value: number, weight: number, withdrawable = true): LootItem =>
   ({ id, name, art: 'gift', rarity, value, weight, img: `/images/${img}.png`, withdrawable });
 
+const IzpIcon = ({ s = 12 }: { s?: number }) => (
+  <img src="/images/icon_izp.png" alt="IZP" style={{ width: s, height: s }} className="inline object-contain align-[-2px]" draggable={false} />
+);
+const StarsIcon = ({ s = 11 }: { s?: number }) => (
+  <img src="/images/icon_stars.png" alt="Stars" style={{ width: s, height: s }} className="inline object-contain align-[-2px]" draggable={false} />
+);
+function ItemName({ text }: { text: string }) {
+  if (!text.includes('⭐')) return <>{text}</>;
+  const [a, b] = text.split('⭐');
+  return <>{a}<StarsIcon />{b}</>;
+}
+
 function ItemArt({ item, size }: { item: { art: ArtKey; img?: string }; size: number }) {
   if (item.img) {
     return <img src={item.img} alt="" width={size} height={size} loading="lazy" className="object-contain select-none" style={{ width: size, height: size }} draggable={false} />;
@@ -79,6 +91,7 @@ const PREMIUM_ITEMS: LootItem[] = [
   G('p1', '50 Telegram Stars', 'case_gift_stars', 'common', 100, 40),
   G('p2', '150 Telegram Stars', 'case_gift_stars', 'uncommon', 300, 26),
   G('p3', '350 Telegram Stars', 'case_gift_stars', 'rare', 700, 18),
+  G('p35', 'VPN подписка 1 мес', 'case_gift_premium', 'rare', 150, 12, true),
   G('p4', 'TG Premium 3 мес', 'case_gift_premium', 'epic', 1500, 10),
   G('p5', 'TG Premium 9 мес', 'case_gift_premium', 'legendary', 3500, 4.5),
   G('p6', 'TG Premium 12 мес', 'case_gift_premium', 'mythic', 5000, 1.5),
@@ -89,6 +102,7 @@ const MEGA_ITEMS: LootItem[] = [
   G('m2', 'Подарок 1000⭐', 'case_gift_2_5', 'uncommon', 1000, 24),
   G('m3', 'Подарок 1100⭐', 'case_gift_3_1', 'rare', 2500, 16),
   G('m4', 'Подарок 1300⭐', 'case_gift_3_3', 'epic', 5000, 8),
+  G('m45', 'NFT подарок', 'case_gift_2_7', 'legendary', 8000, 3),
   G('m5', 'Подарок 1500⭐', 'case_gift_3_4', 'legendary', 12000, 2.2),
   G('m6', 'TG Premium 12 мес + NFT', 'case_gift_premium', 'mythic', 40000, 0.3),
 ];
@@ -142,13 +156,13 @@ const LUCKY_ITEMS: LootItem[] = [
 const CASES: CaseDef[] = [
   { id: 'free', name: 'Бесплатный кейс', tagline: 'Каждые 24 часа', price: 0, accent: 'from-emerald-500/40 to-teal-600/30', ring: '#22c55e', free: true, thumb: '/images/skin_case_free.png', items: FREE_ITEMS },
   { id: 'bronze', name: 'Бронзовый', tagline: 'Старт коллекции', price: 250, accent: 'from-amber-500/40 to-orange-600/30', ring: '#f59e0b', thumb: '/images/skin_case_bronse.png', items: BRONZE_ITEMS },
-  { id: 'gifts', name: 'TG Подарки', tagline: 'Гифты 400–1500⭐', price: 1000, accent: 'from-violet-500/40 to-fuchsia-600/30', ring: '#a855f7', thumb: '/images/skin_case_win.png', items: GIFT_ITEMS },
+  { id: 'gifts', name: 'TG Подарки', tagline: 'Гифты 400–1500 Stars', price: 1000, accent: 'from-violet-500/40 to-fuchsia-600/30', ring: '#a855f7', thumb: '/images/skin_case_win.png', items: GIFT_ITEMS },
   { id: 'premium', name: 'TG Premium', tagline: 'Stars и Premium 3/9/12', price: 800, accent: 'from-sky-500/40 to-blue-600/30', ring: '#38bdf8', thumb: '/images/skin_case_tgpremium.png', items: PREMIUM_ITEMS },
   { id: 'troll', name: 'Тролль-кейс', tagline: 'Дёшево и смешно', price: 100, accent: 'from-lime-500/40 to-green-600/30', ring: '#84cc16', thumb: '/images/skin_case_trolli.png', items: TROLL_ITEMS },
   { id: 'meme', name: 'Мемный кейс', tagline: 'Doge • Pepe • Chad', price: 500, accent: 'from-green-500/40 to-emerald-600/30', ring: '#22c55e', thumb: '/images/skin_case_mems.png', items: MEME_ITEMS },
   { id: 'lucky', name: 'Кейс удачи', tagline: 'Поймай джекпот', price: 750, accent: 'from-yellow-500/40 to-amber-600/30', ring: '#eab308', thumb: '/images/skin_case_win.png', items: LUCKY_ITEMS },
   { id: 'space', name: 'Космо-кейс', tagline: 'НЛО до 25 000', price: 1500, accent: 'from-indigo-500/40 to-blue-600/30', ring: '#6366f1', thumb: '/images/skin_case_space.png', items: SPACE_ITEMS },
-  { id: 'crypto', name: 'Крипто-кейс', tagline: 'To the moon 🚀', price: 2000, accent: 'from-orange-500/40 to-amber-600/30', ring: '#f97316', thumb: '/images/skin_case_crypto.png', items: CRYPTO_ITEMS },
+  { id: 'crypto', name: 'Крипто-кейс', tagline: 'To the moon', price: 2000, accent: 'from-orange-500/40 to-amber-600/30', ring: '#f97316', thumb: '/images/skin_case_crypto.png', items: CRYPTO_ITEMS },
   { id: 'mega', name: 'Мега кейс', tagline: 'Джекпот до 40 000', price: 5000, accent: 'from-rose-500/40 to-red-600/30', ring: '#ef4444', thumb: '/images/skin_case_mega.png', items: MEGA_ITEMS },
 ];
 
@@ -241,7 +255,7 @@ export function CasesPage({ onBack }: { onBack?: () => void }) {
     window.setTimeout(() => {
       setPhase('result');
       dispatch({ type: 'ADD_CURRENCY', payload: { currency: 'izp', amount: winning.value } });
-      dispatch({ type: 'SET_TOAST', payload: { message: `${winning.name} · +${winning.value} 💎`, type: 'success' } });
+      dispatch({ type: 'SET_TOAST', payload: { message: `${winning.name} · +${winning.value} IZP`, type: 'success' } });
       notifyBot('case_win', { case: c.name, item: winning.name, rarity: winning.rarity, value: winning.value });
       setInventory(prev => {
         const next: InvItem[] = [{ name: winning.name, art: winning.art, rarity: winning.rarity, value: winning.value, at: Date.now(), img: winning.img, withdrawable: winning.withdrawable }, ...prev].slice(0, 50);
@@ -329,7 +343,7 @@ export function CasesPage({ onBack }: { onBack?: () => void }) {
               </div>
               <div className="text-sm font-extrabold text-white">{c.name}</div>
               <div className="text-[10px] text-slate-200/70 mb-2">{c.tagline}</div>
-              <span className="w-full gradient-gold text-slate-900 text-xs font-bold py-1.5 rounded-lg">{c.price.toLocaleString('ru-RU')} 💎</span>
+              <span className="w-full gradient-gold text-slate-900 text-xs font-bold py-1.5 rounded-lg">{c.price.toLocaleString('ru-RU')} <IzpIcon s={13} /></span>
             </button>
           );
         })}
@@ -350,8 +364,8 @@ export function CasesPage({ onBack }: { onBack?: () => void }) {
               return (
                 <div key={i} className="glass rounded-xl p-2 flex flex-col items-center border" style={{ borderColor: `${meta.color}55` }}>
                   <ItemArt item={it} size={30} />
-                  <span className="text-[9px] text-slate-400 mt-1 truncate w-full text-center">{it.name}</span>
-                  <span className="text-[9px] font-mono font-bold" style={{ color: meta.color }}>{it.value} 💎</span>
+                  <span className="text-[9px] text-slate-400 mt-1 truncate w-full text-center"><ItemName text={it.name} /></span>
+                  <span className="text-[9px] font-mono font-bold" style={{ color: meta.color }}>{it.value} <IzpIcon s={9} /></span>
                 </div>
               );
             })}
@@ -398,7 +412,7 @@ export function CasesPage({ onBack }: { onBack?: () => void }) {
                       <div key={i} className="shrink-0 w-24 h-28 rounded-xl flex flex-col items-center justify-center border"
                         style={{ borderColor: `${meta.color}66`, background: `linear-gradient(160deg, ${meta.color}22, transparent)` }}>
                         <ItemArt item={it} size={46} />
-                        <span className="text-[9px] mt-1 font-mono font-bold" style={{ color: meta.color }}>{it.value} 💎</span>
+                        <span className="text-[9px] mt-1 font-mono font-bold" style={{ color: meta.color }}>{it.value} <IzpIcon s={9} /></span>
                       </div>
                     );
                   })}
@@ -416,19 +430,19 @@ export function CasesPage({ onBack }: { onBack?: () => void }) {
                     <div className="inline-flex flex-col items-center px-6 py-3 rounded-2xl border"
                       style={{ borderColor: RARITY_META[won.rarity].color, background: `${RARITY_META[won.rarity].color}1a`, boxShadow: `0 0 28px ${RARITY_META[won.rarity].glow}` }}>
                       <ItemArt item={won} size={56} />
-                      <span className="text-sm font-extrabold text-white mt-1">{won.name}</span>
+                      <span className="text-sm font-extrabold text-white mt-1"><ItemName text={won.name} /></span>
                       <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: RARITY_META[won.rarity].color }}>{RARITY_META[won.rarity].label}</span>
-                      <span className="font-mono text-amber-400 font-bold mt-0.5">+{won.value.toLocaleString('ru-RU')} 💎</span>
+                      <span className="font-mono text-amber-400 font-bold mt-0.5">+{won.value.toLocaleString('ru-RU')} <IzpIcon s={13} /></span>
                     </div>
                     {won.withdrawable && (
                       <button
                         onClick={() => {
                           notifyBot('withdraw_request', { item: won.name, rarity: won.rarity, value: won.value, type: won.name.includes('Premium') ? 'premium' : won.name.includes('Stars') || won.name.includes('звёзд') ? 'stars' : 'gift' });
-                          dispatch({ type: 'SET_TOAST', payload: { message: 'Заявка на вывод создана! Проверь бота 📨', type: 'success' } });
+                          dispatch({ type: 'SET_TOAST', payload: { message: 'Заявка на вывод создана! Проверь бота', type: 'success' } });
                         }}
                         className="w-full mt-3 py-2.5 rounded-xl bg-violet-600/30 border border-violet-400/40 text-violet-200 text-sm font-bold btn-press"
                       >
-                        📤 Вывести подарок
+                        Вывести подарок
                       </button>
                     )}
                     <div className="flex gap-2 mt-4">
