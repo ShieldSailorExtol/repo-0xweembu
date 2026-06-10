@@ -1,0 +1,492 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 33% 4%;
+    --foreground: 210 40% 98%;
+    --card: 240 25% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 240 25% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 263 70% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 20% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 240 20% 15%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 263 70% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 263 70% 58%;
+    --radius: 0.75rem;
+    --gold: 38 92% 50%;
+    --gold-foreground: 0 0% 100%;
+    --cyan: 187 94% 43%;
+    --amber: 45 93% 47%;
+    --success: 142 71% 45%;
+    --danger: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    background-color: #0a0a0f;
+  }
+}
+
+@layer components {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .glass {
+    background: rgba(19, 19, 31, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(19, 19, 31, 0.9);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5),
+                0 0 40px rgba(139, 92, 246, 0.3),
+                0 0 60px rgba(139, 92, 246, 0.1);
+    animation: neonPulse 2s ease-in-out infinite;
+  }
+
+  .neon-glow-gold {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5),
+                0 0 40px rgba(245, 158, 11, 0.3),
+                0 0 60px rgba(245, 158, 11, 0.1);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  }
+
+  .gradient-cyan {
+    background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+  }
+
+  .gradient-emerald {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  }
+
+  .gradient-blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  }
+
+  .gradient-success {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  }
+
+  .gradient-danger {
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-emerald {
+    background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-danger {
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-press {
+    transition: transform 0.1s ease, opacity 0.15s ease;
+    cursor: pointer;
+  }
+
+  .btn-press:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes neonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0); opacity: 1; }
+  100% { transform: translateY(-80px) translateX(var(--drift, 0px)); opacity: 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.05); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.animate-float-up {
+  animation: floatUp 0.9s ease-out forwards;
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Grid cols 13 for roulette */
+.grid-cols-13 {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+
+/* Safe area for bottom nav */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Vibrant background */
+.bg-vibrant {
+  background: #050508;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-vibrant::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(139, 92, 246, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(6, 182, 212, 0.12), transparent),
+    radial-gradient(ellipse 50% 60% at 50% 80%, rgba(245, 158, 11, 0.08), transparent);
+  filter: blur(60px);
+  animation: bgMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-2%, -1%); }
+}
+
+/* Spinning reel animation for slots */
+@keyframes reelSpin {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.reel-spinning {
+  animation: reelSpin 0.15s linear infinite;
+}
+
+.reel-slow-1 { animation-duration: 0.25s; }
+.reel-slow-2 { animation-duration: 0.35s; }
+.reel-slow-3 { animation-duration: 0.45s; }
+
+/* Roulette ball orbit animation */
+@keyframes ballOrbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-1440deg); }
+}
+
+@keyframes loadingBar {
+  0% { width: 0%; margin-left: 0%; }
+  50% { width: 60%; margin-left: 40%; }
+  100% { width: 0%; margin-left: 100%; }
+}
+
+.animate-loading-bar {
+  animation: loadingBar 1.2s ease-in-out infinite;
+}
+
+@keyframes pingLine {
+  0% { stroke-dasharray: 0 200; opacity: 0; }
+  20% { opacity: 1; }
+  100% { stroke-dasharray: 200 0; opacity: 0.6; }
+}
+
+.animate-ping-line {
+  animation: pingLine 0.6s ease-out forwards;
+}
+
+@keyframes pulseWin {
+  0%, 100% { box-shadow: 0 0 10px rgba(251,191,36,0.3); }
+  50% { box-shadow: 0 0 30px rgba(251,191,36,0.6); }
+}
+
+.animate-pulse-win {
+  animation: pulseWin 0.8s ease-in-out infinite;
+}
+
+/* Loading screen */
+@keyframes loadingBar {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+.animate-loading-bar {
+  animation: loadingBar 1.5s ease-in-out infinite;
+}
+
+/* Ripple animation for clicker */
+@keyframes rippleExpand {
+  0% { transform: scale(0.5); opacity: 0.6; border-width: 4px; }
+  100% { transform: scale(3); opacity: 0; border-width: 0px; }
+}
+
+.animate-ripple {
+  animation: rippleExpand 0.6s ease-out forwards;
+}
+
+/* Card dealing animations */
+@keyframes dealCard {
+  0% { transform: translateY(-100px) rotateY(90deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(0) rotateY(0); opacity: 1; }
+}
+
+.animate-deal-card {
+  animation: dealCard 0.4s ease-out forwards;
+}
+
+@keyframes flipCard {
+  0% { transform: rotateY(180deg); }
+  100% { transform: rotateY(0); }
+}
+
+.animate-flip-card {
+  animation: flipCard 0.5s ease-out forwards;
+  transform-style: preserve-3d;
+}
+
+/* Chip animations */
+@keyframes chipFly {
+  0% { transform: scale(1.5) translateY(-30px); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.animate-chip-fly {
+  animation: chipFly 0.3s ease-out forwards;
+}
+
+/* Timer countdown */
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-timer-pulse {
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+/* Durak attack animation */
+@keyframes attackCard {
+  0% { transform: translateX(0) rotate(0deg); }
+  30% { transform: translateX(30px) rotate(5deg) scale(1.05); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.animate-attack {
+  animation: attackCard 0.4s ease-out;
+}
+
+/* Durak defend animation */
+@keyframes defendCard {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px) scale(1.05); }
+  100% { transform: translateY(0); }
+}
+
+.animate-defend {
+  animation: defendCard 0.4s ease-out;
+}
+
+/* Slide down animation for UI elements */
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Gradient backgrounds for games */
+.bg-gradient-dark {
+  background: #0a0a0f;
+  position: relative;
+}
+
+.bg-gradient-dark::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(139, 92, 246, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(6, 182, 212, 0.08), transparent),
+    radial-gradient(ellipse 50% 60% at 50% 80%, rgba(245, 158, 11, 0.06), transparent);
+  filter: blur(80px);
+}
+
+/* Text gradient red */
+.text-gradient-red {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hide scrollbar for banner strips */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Animated diagonal sheen for casino cards & banners */
+.card-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 80%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: cardShine 3.8s ease-in-out infinite;
+}
+@keyframes cardShine {
+  0%   { left: -150%; }
+  55%  { left: 150%; }
+  100% { left: 150%; }
+}

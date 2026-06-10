@@ -1,0 +1,18 @@
+export type GameTab =
+  | 'clicker'
+  | 'casino'
+  | 'slots'
+  | 'roulette'
+  | 'crash'
+  | 'dice'
+  | 'poker'
+  | 'blackjack'
+  | 'durak'
+  | 'shop'
+  | 'payment'
+  | 'exchange'
+  | 'withdrawal'
+  | 'sport'
+  | 'cases'
+  | 'tasks'
+  | 'admin';
